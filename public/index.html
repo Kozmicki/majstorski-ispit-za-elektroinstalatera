@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#142c28">
+    <meta name="description" content="15 lekcija za pripremu majstorskog ispita za elektroinstalatera, s primjerima i provjerama znanja.">
+    <title>Majstorski ispit · Elektroinstalater</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Preskoči na sadržaj</a>
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-icon" aria-hidden="true">ϟ</span><span>MAJSTORSKI<br><strong>ISPIT</strong></span></a>
+      <div class="course-label">PROGRAM PRIPREME</div>
+      <div class="course-name">Elektroinstalater<span>Stručno-teorijski dio</span></div>
+      <nav aria-label="Glavna navigacija">
+        <a class="nav-link active" href="#" id="catalog-link"><span aria-hidden="true">▦</span> Pregled lekcija</a>
+        <a class="nav-link" href="/api/source" target="_blank" rel="noopener"><span aria-hidden="true">↗</span> Izvorni PDF <span class="sr-only">(nova kartica)</span></a>
+      </nav>
+      <div class="sidebar-progress">
+        <div class="progress-heading"><span>Tvoj napredak</span><strong id="progress-percent">0%</strong></div>
+        <progress id="progress-bar" value="0" max="15" aria-label="Završene lekcije"></progress>
+        <p id="progress-text">0 od 15 lekcija završeno</p>
+        <small>Napredak se čuva u ovom pregledniku.</small>
+      </div>
+      <div class="sidebar-footer"><span class="status-dot"></span> Mali koraci. Veliko znanje.</div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><span>UČIONICA <span class="separator">/</span> Elektroinstalater</span><span class="edition">Katalog · 2022.</span></header>
+      <main id="main">
+        <div id="notice" class="notice" role="status" hidden></div>
+        <div id="catalog-view">
+          <section class="hero">
+            <div class="eyebrow"><span class="status-dot"></span> OD TEORIJE DO SIGURNOG ZNANJA</div>
+            <h1>Znanje koje gradi<br><em>dobrog majstora.</em></h1>
+            <p>Tvoja priprema za majstorski ispit. Prođi gradivo, razumij primjere i provjeri što si naučio — svojim tempom.</p>
+            <a class="button primary" id="continue-link" href="#lesson/propisi-i-norme">Započni učenje <span aria-hidden="true">→</span></a>
+            <div class="hero-art" aria-hidden="true"><div class="circuit circuit-one"></div><div class="circuit circuit-two"></div><div class="bolt">ϟ</div><span class="art-label">ZNANJE + PRAKSA</span></div>
+          </section>
+          <section class="stats" aria-label="Pregled programa">
+            <div><strong id="lesson-count">15</strong><span>područja učenja</span></div>
+            <div><strong id="minutes-count">—</strong><span>minuta čitanja</span></div>
+            <div><strong>40</strong><span>zadataka u službenom katalogu</span></div>
+            <div><strong>120 <small>min</small></strong><span>trajanje pisanog ispita</span></div>
+          </section>
+          <section aria-labelledby="lessons-heading">
+            <div class="section-heading">
+              <div><div class="eyebrow muted">TVOJ PLAN UČENJA</div><h2 id="lessons-heading">Sve lekcije <span id="visible-count" class="count">15</span></h2></div>
+              <label class="search"><span aria-hidden="true">⌕</span><span class="sr-only">Pretraži lekcije</span><input id="search" type="search" placeholder="Pretraži gradivo…" autocomplete="off"></label>
+            </div>
+            <div class="filters" role="group" aria-label="Filtriraj prema napretku">
+              <button class="filter active" type="button" data-filter="all" aria-pressed="true">Sve lekcije</button>
+              <button class="filter" type="button" data-filter="pending" aria-pressed="false">Za učenje</button>
+              <button class="filter" type="button" data-filter="completed" aria-pressed="false">Završene</button>
+            </div>
+            <p id="loading" role="status">Učitavanje programa…</p>
+            <div id="lesson-grid" class="lesson-grid"></div>
+            <p id="empty-state" class="empty-state" hidden>Nema lekcija za odabranu pretragu ili filtar.</p>
+          </section>
+          <section class="source-note"><span class="source-symbol" aria-hidden="true">i</span><div><h3>Utemeljeno na ispitnom katalogu</h3><p id="source-note">Lekcije prate područja i obrazovne ishode PDF predloška.</p><a href="/api/source#page=14" target="_blank" rel="noopener">Pogledaj strukturu službenog ispita ↗<span class="sr-only"> (nova kartica)</span></a></div></section>
+        </div>
+        <section id="lesson-view" hidden aria-label="Sadržaj lekcije"></section>
+        <footer class="main-footer">Materijal za učenje, ne uputa za izvođenje radova. Rad na električnim instalacijama prepusti osposobljenim osobama.</footer>
+      </main>
+    </div>
+    <noscript>Za pregled lekcija i kvizove potrebno je omogućiti JavaScript. Izvorni PDF dostupan je putem poveznice u navigaciji.</noscript>
+  </body>
+</html>
