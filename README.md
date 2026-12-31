@@ -36,10 +36,18 @@ Nakon kloniranja, `npm ci` instalira točno zaključane verzije ovisnosti.
 
 ## Sadržaj i korištenje
 
-15 izvorno napisanih sažetih lekcija prati svih 15 područja i obrazovne ishode
+15 izvorno napisanih proširenih lekcija prati svih 15 područja i obrazovne ishode
 PDF-a *Ispitni katalog za majstorski ispit — Elektroinstalater*, Zagreb,
-travanj 2022. Svaka lekcija ima ishode, objašnjenja, primjer, sažetak i dva
-pitanja s povratnom informacijom. Stranice navedene u aplikaciji jesu fizičke
+travanj 2022. Svaka lekcija ima ishode, šest tematskih cjelina s objašnjenjima
+i proračunima gdje su primjereni, slikovni primjer, sažetak, odjeljak
+**„Ovo treba znati na ispitu”** i dva pitanja s povratnom informacijom.
+Ispitni odjeljak sadrži šest konkretnih stavki za ponavljanje po lekciji:
+pojmove koje treba objasniti, razlike koje treba razumjeti, sheme koje treba
+prepoznati i formule koje treba primijeniti uz njihove pretpostavke.
+To je autorski pregled obrazovnih ishoda, nije službeni popis pitanja niti
+jamstvo sadržaja konkretnog ispita. Ne utječe na ocjenjivanje kviza ili
+prethodno spremljeni napredak. Trajanje čitanja prilagođeno je proširenju.
+Stranice navedene u aplikaciji jesu fizičke
 stranice PDF-a (broj u PDF pregledniku), ne tiskana numeracija.
 
 ### Slike u primjerima
@@ -103,7 +111,7 @@ instalacijama prepusti osposobljenim osobama.
 | GET | `/api/health` | Status poslužitelja |
 | GET | `/api/catalog` | Izvor, podaci o ispitu i ukupno trajanje čitanja |
 | GET | `/api/lessons?q=rasvjeta` | Sažeci i opcionalna pretraga |
-| GET | `/api/lessons/:id` | Sadržaj i pitanja bez točnih odgovora |
+| GET | `/api/lessons/:id` | Prošireni sadržaj, `examChecklist`, slikovni primjer i pitanja bez točnih odgovora |
 | POST | `/api/lessons/:id/quiz` | Ocjenjivanje odgovora |
 | GET | `/api/source` | Izvorni PDF |
 

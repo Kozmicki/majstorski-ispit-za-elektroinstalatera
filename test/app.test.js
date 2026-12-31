@@ -52,6 +52,25 @@ test('pretraga radi bez obzira na veličinu slova, a neispravni parametri se odb
   assert.equal((await fetch(`${baseUrl}/api/lessons?q=a&q=b`)).status, 400);
 });
 
+test('svih 15 proširenih lekcija izlaže zaseban sadržajan pregled ispitnih ishoda', async () => {
+  for (const lesson of lessons) {
+    const response = await fetch(`${baseUrl}/api/lessons/${lesson.id}`);
+    assert.equal(response.status, 200);
+    const detail = await response.json();
+    assert.ok(detail.sections.length >= 6, `${lesson.id}: gradivo nije prošireno`);
+    assert.ok(Array.isArray(detail.examChecklist), `${lesson.id}: nedostaje ispitni pregled`);
+    assert.ok(detail.examChecklist.length >= 6, `${lesson.id}: nepotpun ispitni pregled`);
+    assert.equal(new Set(detail.examChecklist).size, detail.examChecklist.length);
+    assert.ok(detail.examChecklist.every((item) => typeof item === 'string' && item.trim().length > 40));
+    assert.ok(detail.sections.every((item) => item.title && item.text));
+    assert.ok(detail.example.image, `${lesson.id}: izgubljen slikovni primjer`);
+    assert.equal(detail.questions.length, lesson.questions.length);
+  }
+  const catalog = await (await fetch(`${baseUrl}/api/catalog`)).json();
+  assert.equal(catalog.totalMinutes, lessons.reduce((sum, lesson) => sum + lesson.minutes, 0));
+  assert.match(catalog.source.note, /nisu službena pitanja/i);
+});
+
 test('svaka lekcija ima dostupnu lokalnu sliku s opisom, izvorom i licencom', async () => {
   for (const lesson of lessons) {
     const detail = await (await fetch(`${baseUrl}/api/lessons/${lesson.id}`)).json();

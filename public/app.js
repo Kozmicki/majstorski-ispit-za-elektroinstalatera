@@ -203,7 +203,19 @@ function renderLesson(lesson) {
   }
   const takeaway = element('section', 'takeaway');
   takeaway.append(element('h2', '', 'Zapamti'), element('p', '', lesson.takeaway));
-  reader.append(example, takeaway, createQuiz(lesson));
+  const examPrep = element('section', 'exam-prep');
+  const examHeading = element('h2', '', 'Ovo treba znati na ispitu');
+  examHeading.id = 'exam-prep-heading';
+  examPrep.setAttribute('aria-labelledby', examHeading.id);
+  const examList = element('ul', 'exam-checklist');
+  examList.append(...lesson.examChecklist.map((text) => element('li', '', text)));
+  examPrep.append(
+    element('div', 'eyebrow', 'PRIPREMA ZA ISPIT'),
+    examHeading,
+    element('p', 'exam-intro', 'Provjeri možeš li samostalno objasniti i primijeniti sljedeće ishode. Ovo je autorski pregled prema PDF katalogu, a ne popis službenih pitanja ni jamstvo sadržaja konkretnog ispita.'),
+    examList,
+  );
+  reader.append(example, takeaway, examPrep, createQuiz(lesson));
   const outcomes = element('aside', 'outcomes');
   const list = element('ul');
   list.append(...lesson.outcomes.map((text) => element('li', '', text)));
