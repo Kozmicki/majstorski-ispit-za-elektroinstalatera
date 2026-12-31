@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="504" height="441" viewBox="0 0 504 441">
+  <g fill="none" stroke="#000" stroke-linecap="butt" stroke-linejoin="miter" stroke-width="1" transform="translate(-128.5 -80.86219)">
+      <path transform="matrix(1.0224621 0 0 0.9997403 -6.6257092 0.4394734)" stroke-linecap="square" stroke-width="1.97816622" d="M461.42858 317.00504A102.85714 42.5 0 1 1 255.7143 317.00504A102.85714 42.5 0 1 1 461.42858 317.00504Z"/>
+      <path transform="matrix(1.0224621 0 0 0.9997403 -6.6257092 61.939473)" stroke-linecap="square" stroke-width="1.97816622" d="M461.42858 317.00504A102.85714 42.5 0 1 1 255.7143 317.00503"/>
+      <path stroke-width="2" d="M254.83247 378.73591V317.36218"/>
+      <path stroke-width="2" d="M465.16753 378.73591V317.36218"/>
+      <path transform="matrix(1.0224621 0 0 0.9997403 -5.6257085 0.5384474)" stroke-linecap="square" stroke-width="1.97816622" d="M417.71131 317.00504A59.13987 20.018269 0 1 1 299.43157 317.00504A59.13987 20.018269 0 1 1 417.71131 317.00504Z"/>
+
+    <path d="M390 247.36218V335.36218"/>
+    <path d="M330 247.36218L329.92067 334.47314"/>
+    <path d="M390.07933 419.36218V507.36218"/>
+    <path d="M330.07933 419.36218L330 506.47314"/>
+    <path d="M390 130.36218V218.36218"/>
+    <path d="M330 130.36218L329.92067 217.47314"/>
+    <path d="M390 247.52314L375 217.36218"/>
+    <path d="M330 247.52314L315 217.36218"/>
+
+    <circle cx="330" cy="262.36218" r="2" fill="#000"/>
+    <circle cx="390" cy="447.36218" r="2" fill="#000"/>
+
+    <path d="M195 390V372"/>
+    <path d="M195 303V262.36218H330"/>
+    <rect x="180" y="302.36218" width="30" height="70" stroke-width="2"/>
+    <path d="M180.00875 392.37977C195 422.36218 195 422.46893 195 422.46893V447.34394L390.07932 447.40708"/>
+    <path stroke-dasharray="12 12" stroke-dashoffset="0.4" d="M315 232.36218L535 232.37085"/>
+  </g>
+
+  <g fill="none" stroke="#000" stroke-linecap="butt" stroke-linejoin="miter" stroke-width="1">
+    <rect x="535" y="202.36218" width="60" height="60" stroke-width="2" transform="translate(-128.5 -80.86219)"/>
+    <path d="M565.00001 202.36218V262.36218" transform="translate(-128.5 -80.86219)"/>
+    <path d="M534.82144 232.37084H595" transform="translate(-128.5 -80.86219)"/>
+  </g>
+
+  <g fill="none" stroke="#000" stroke-linecap="square">
+    <path d="M410.03447 328.9429A35 55 0 1 1 430.50066 410.2977" transform="translate(-123.47843 -83.000512)"/>
+    <path d="M410.03447 328.9429A35 55 0 1 1 430.50066 410.2977" transform="translate(-126.71067 -81.635021)"/>
+    <path d="M410.03447 328.9429A35 55 0 1 1 431.22206 410.60435" transform="translate(-130.25095 -80.610701)"/>
+  </g>
+
+  <path fill="none" stroke="#000" d="M290.132 242.58004C300.5 216.49999 319.5 217.49999 319.5 217.49999H421.5L421.375 181.49999"/>
+  <path fill="none" stroke="#000" d="M297.38978 331.30903C300.33515 332.76751 304.56162 332.99368 306.50616 332.99368H451.5V181.49999"/>
+
+  <g fill="#000" font-family="Arial, sans-serif" font-size="36">
+    <text x="191.5" y="46.5">L</text>
+    <text x="248.75781" y="46.5">N</text>
+    <text x="476.5" y="166.5">1</text>
+    <text x="358.37695" y="287.375">2</text>
+    <text x="290.86328" y="304.125">3</text>
+    <text x="18.21875" y="342.26953">4</text>
+  </g>
+</svg>

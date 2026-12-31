@@ -52,6 +52,29 @@ test('pretraga radi bez obzira na veličinu slova, a neispravni parametri se odb
   assert.equal((await fetch(`${baseUrl}/api/lessons?q=a&q=b`)).status, 400);
 });
 
+test('svaka lekcija ima dostupnu lokalnu sliku s opisom, izvorom i licencom', async () => {
+  for (const lesson of lessons) {
+    const detail = await (await fetch(`${baseUrl}/api/lessons/${lesson.id}`)).json();
+    const image = detail.example.image;
+    assert.ok(image.alt && image.caption && image.author && image.license && image.changes);
+    assert.match(image.src, /^\/images\/examples\/[\w-]+\.(svg|jpg|png)$/);
+    assert.equal(new URL(image.sourceUrl).hostname, 'commons.wikimedia.org');
+    assert.equal(new URL(image.licenseUrl).protocol, 'https:');
+    const response = await fetch(`${baseUrl}${image.src}`);
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type'), /^image\//);
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    assert.ok(bytes.length > 100);
+    if (image.src.endsWith('.svg')) {
+      assert.match(new TextDecoder().decode(bytes), /<svg[\s>]/);
+    } else if (image.src.endsWith('.jpg')) {
+      assert.deepEqual([...bytes.slice(0, 3)], [255, 216, 255]);
+    } else {
+      assert.deepEqual([...bytes.slice(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
+    }
+  }
+});
+
 test('kviz računa pogrešne i djelomično točne odgovore', () => {
   const lesson = lessons[0];
   const wrong = lesson.questions.map((item) => (item.correctIndex + 1) % item.options.length);

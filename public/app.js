@@ -170,6 +170,37 @@ function renderLesson(lesson) {
   });
   const example = element('section', 'example');
   example.append(element('h2', '', lesson.example.title), element('p', '', lesson.example.text));
+  if (lesson.example.image) {
+    const image = lesson.example.image;
+    const figure = element('figure', 'example-figure');
+    const img = element('img', 'example-image');
+    img.src = image.src;
+    img.alt = image.alt;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    const caption = element('figcaption');
+    caption.append(element('p', 'image-description', image.caption));
+    const credit = element('p', 'image-credit', `${image.author} · `);
+    for (const [href, text] of [[image.sourceUrl, 'Wikimedia Commons'], [image.licenseUrl, image.license]]) {
+      const link = element('a', '', text);
+      link.href = href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', `${text} (nova kartica)`);
+      credit.append(link, document.createTextNode(' · '));
+    }
+    credit.append(document.createTextNode(image.changes));
+    caption.append(credit);
+    const failure = element('p', 'image-error', 'Sliku nije moguće učitati. Opis i poveznica na izvor dostupni su ispod.');
+    failure.setAttribute('role', 'status');
+    failure.hidden = true;
+    img.addEventListener('error', () => {
+      img.hidden = true;
+      failure.hidden = false;
+    });
+    figure.append(img, failure, caption);
+    example.append(figure);
+  }
   const takeaway = element('section', 'takeaway');
   takeaway.append(element('h2', '', 'Zapamti'), element('p', '', lesson.takeaway));
   reader.append(example, takeaway, createQuiz(lesson));

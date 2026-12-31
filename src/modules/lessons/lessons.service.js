@@ -1,4 +1,5 @@
 import { lessons, source } from './lessons.data.js';
+import { lessonImages } from './lessons.images.js';
 
 export function listLessons(query = '') {
   const search = query.trim().toLocaleLowerCase('hr');
@@ -15,6 +16,7 @@ export function getLesson(id) {
   if (!lesson) return null;
   return {
     ...lesson,
+    example: { ...lesson.example, image: lessonImages[id] },
     questions: lesson.questions.map(({ prompt, options }, index) => ({ id: index, prompt, options })),
   };
 }
