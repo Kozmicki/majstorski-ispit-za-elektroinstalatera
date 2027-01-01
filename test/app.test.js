@@ -4,6 +4,7 @@ import { once } from 'node:events';
 import { app } from '../src/app.js';
 import { lessons } from '../src/modules/lessons/lessons.data.js';
 import { gradeLesson } from '../src/modules/lessons/lessons.service.js';
+import { examBank } from '../src/modules/exam/exam.bank.js';
 
 let server;
 let baseUrl;
@@ -187,6 +188,17 @@ test('kviz odbija izostavljene, nepotpune i nevaljane odgovore', async () => {
 });
 
 test('probni ispit ima 360 pitanja i 12 praktičnih tema', async () => {
+  assert.equal(examBank.length, 360);
+  for (const item of examBank) {
+    assert.ok(item.prompt.trim().length >= 10,
+      `Pitanje nema jasnu ispitnu formulaciju: ${item.prompt}`);
+    assert.ok(item.chapter && item.area && item.level);
+    if (item.options) {
+      assert.ok(item.options.length >= 2);
+      assert.equal(new Set(item.options).size, item.options.length);
+      assert.ok(item.options[item.correct] || item.correct === 0);
+    }
+  }
   for (const area of ['gospodarstvo', 'pravni-propisi', 'radna-pedagogija']) {
     const response = await fetch(`${baseUrl}/api/exam/simulation?area=${area}&count=25`);
     assert.equal(response.status, 200);
@@ -198,6 +210,18 @@ test('probni ispit ima 360 pitanja i 12 praktičnih tema', async () => {
   const practical = await (await fetch(`${baseUrl}/api/practical-themes`)).json();
   assert.equal(practical.themes.length, 12);
   assert.ok(practical.themes.every((theme) => theme.steps.length === 4));
+  const single = examBank.find((item) => item.type === 'single' && item.options);
+  const grade = await (await fetch(`${baseUrl}/api/exam/simulation/grade`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ answers: [
+      { prompt: single.prompt, answer: single.options[single.correct] },
+      { prompt: examBank.find((item) => item.type === 'single' && item.options && item.prompt !== single.prompt).prompt,
+        answer: 'Potpuno nerazumljiv odgovor' },
+    ] }),
+  })).json();
+  assert.equal(grade.score, 1);
+  assert.equal(grade.results[0].correct, true);
 });
 
 test('nepoznate lekcije i putanje vraćaju 404, a neispravan JSON 400', async () => {

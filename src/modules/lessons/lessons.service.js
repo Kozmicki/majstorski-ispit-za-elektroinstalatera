@@ -149,8 +149,9 @@ export function gradeSimulation(answers) {
     let correct = false;
     if (item.type === 'multiple') {
       const submitted = Array.isArray(answer.answer) ? answer.answer : [];
-      correct = submitted.length === item.correct.length &&
-        item.correct.every((index) => submitted.includes(item.options[index]));
+      const correctOptions = item.correct.map((index) => item.options[index]);
+      correct = submitted.length === correctOptions.length &&
+        correctOptions.every((option) => submitted.includes(option));
     } else if (item.type === 'text') {
       const submitted = String(answer.answer || '').trim().toLocaleLowerCase('hr');
       correct = item.answers.some((accepted) => submitted.includes(accepted.toLocaleLowerCase('hr')));

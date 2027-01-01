@@ -1,6 +1,7 @@
 const question = (area, chapter, level, prompt, options, correct, explanation, wrongExplanations = {}) => ({
   area, chapter, level, type: 'single', prompt, options, correct, explanation,
-  wrongExplanations,
+  wrongExplanations: { ...Object.fromEntries(options.map((option, index) =>
+    [option, index === correct ? '' : `Netočna je opcija „${option}”, jer ne odgovara na: ${prompt}`])), ...wrongExplanations },
 });
 
 const multiple = (area, chapter, level, prompt, options, correct, explanation) => ({
@@ -109,33 +110,44 @@ function expandConcepts(concepts, area) {
     const correctText = options[correct];
     variants.forEach((variant, variantIndex) => {
       if (variant.type === 'multiple' && variantIndex === 0) {
+        const plausibleWrong = area === 'gospodarstvo'
+          ? ['Samo administrativno evidentiranje bez donošenja odluke', 'Samoproglašena cijena bez pokrivanja troškova']
+          : area === 'pravni-propisi'
+            ? ['Nepropisna radnja bez prava i obveza', 'Samo privatni dogovor koji zamjenjuje obvezni propis']
+            : ['Demonstracija bez cilja i povratne provjere', 'Samostalni rad bez sigurnosti i mentorstva'];
         examBank.push(multiple(area, chapter, 'srednja',
-          `${prompt} ${variant.add}`,
-          [correctText, 'Samo formalna procedura bez stvarnog sadržaja', 'Protivna izjava bez temelja'],
+          `${prompt} Koje tvrdnje potpuno odgovaraju definiciji?`,
+          [correctText, ...plausibleWrong],
           [0],
-          `Ispravna je uloga: ${correctText.toLocaleLowerCase('hr')}. Ostali odgovori ne opisuju taj koncept.`
+          `Točno je: ${correctText}. Ostale tvrdnje ne sadržavaju potpuni točan opis pojma iz teme „${chapter}”.`
         ));
       } else if (variant.type === 'tf') {
         examBank.push(trueFalse(area, chapter, 'osnovna',
-          `Tvrdnja: ${correctText}.`,
+          `Je li sljedeća tvrdnja ispravna: „${correctText}”?`,
           true,
-          `${explanation} Izjava je oblikovana kao opća definicija točnog koncepta.`
+          `Točno. ${explanation}`
         ));
+        const falseStatement = options.find((option, optionIndex) => optionIndex !== correct);
         examBank.push(trueFalse(area, chapter, 'teška',
-          `Tvrdnja: ${options[(correct + 1) % options.length]}.`,
+          `Je li sljedeća tvrdnja ispravna: „${falseStatement}” u vezi ${chapter.toLocaleLowerCase('hr')}?`,
           false,
-          `${explanation} Ova tvrdnja ne opisuje traženi koncept.`
+          `Netočno. ${explanation}`
         ));
       } else if (variant.type === 'text') {
-        const keyword = correctText.split(' ').slice(0, 4).join(' ').replace(/[.,]/g, '');
+        const keyword = correctText.replace(/[.,]/g, '').trim();
         examBank.push(text(area, chapter, 'srednja',
-          `${prompt} Odgovorite kratko.`,
-          [keyword, correctText],
-          explanation
+          `Ukratko objasnite: ${prompt.replace(/\?$/, '')}.`,
+          [keyword, correctText, ...correctText.split(' ').slice(-4)],
+          `${explanation} Odgovor mora sadržati osnovno značenje pojma i njegovu praktičnu primjenu.`
         ));
       } else {
+        const situationPrompt = area === 'gospodarstvo'
+          ? `Elektroinstalaterski obrt suočen je sa situacijom vezanom uz ${chapter.toLocaleLowerCase('hr')}.`
+          : area === 'pravni-propisi'
+            ? `U elektroinstalaterskom poslu javio se slučaj vezan uz ${chapter.toLocaleLowerCase('hr')}.`
+            : `Mentor vodi učenika kroz praktični zadatak iz teme ${chapter.toLocaleLowerCase('hr')}.`;
         examBank.push(question(area, chapter, 'situacijska',
-          `Situacija ${index + 1}: ${prompt} Što je najprikladniji postupak?`,
+          `${situationPrompt} Što je u tom slučaju najprikladnije primijeniti?`,
           [correctText, options[(correct + 1) % options.length], options[(correct + 2) % options.length]],
           0,
           `${explanation} U situaciji treba primijeniti taj koncept, a ne zamijeniti ga drugim pravilom.`,

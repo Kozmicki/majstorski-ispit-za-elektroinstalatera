@@ -109,7 +109,7 @@ next.addEventListener('click', async () => {
     data.results.filter((item) => !item.correct).forEach((item) => {
       const box = document.createElement('div');
       box.className = 'wrong-answer';
-      box.innerHTML = `<h3>${item.prompt}</h3><p><strong>Točan odgovor:</strong> ${item.correctAnswer}</p><p>${item.explanation}</p><small>${item.area} · ${item.chapter}</small>`;
+      box.innerHTML = `<h3>${item.prompt}</h3><p><strong>Tvoj odgovor:</strong> ${item.answer ?? 'Nije odgovoreno'}</p><p><strong>Točan odgovor:</strong> ${Array.isArray(item.correctAnswer) ? item.correctAnswer.join(', ') : item.correctAnswer}</p><p>${item.explanation}</p><small>${item.area} · ${item.chapter}</small>`;
       result.append(box);
     });
     const saved = { date: new Date().toISOString(), area: area.value, count: data.total, percent: data.percent, score: data.score };
