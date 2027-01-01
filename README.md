@@ -44,7 +44,8 @@ datoteke kataloga: `files/Pravo_i_gospodarstvo.pdf` i
 `files/Radna_pedagogija.pdf`. API ih daje putem `/api/sources/general` i
 `/api/sources/pedagogy`.
 
-Baza probnog ispita sadrži 360 pitanja (120 po području), uključujući jednostruki,
+Baza probnog ispita sadrži 450 pitanja: 120 za svako opće područje i 90 stručnih
+elektrotehničkih pitanja, uključujući jednostruki,
 višestruki, točno/netočno i situacijski oblik. Kombinirani ispit nasumično bira
 do 100 pitanja, miješa ih i sprema najnovijih 20 rezultata u `localStorage`.
 Praktični odjeljak ima 12 tema poučavanja prema metodi četiri stupnja.

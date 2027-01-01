@@ -77,7 +77,7 @@ export function getExamPrep() {
 }
 
 export function getExamBank(area) {
-  const areas = ['gospodarstvo', 'pravni-propisi', 'radna-pedagogija'];
+  const areas = ['gospodarstvo', 'pravni-propisi', 'radna-pedagogija', 'elektrotehnika'];
   if (area && !areas.includes(area)) {
     const error = new Error('Nepoznato područje probnog ispita.');
     error.status = 400;
@@ -98,7 +98,7 @@ export function getExamBank(area) {
 export function createSimulation(area, count = 20) {
   let selected = examBank;
   if (area) selected = examBank.filter((item) => item.area === area);
-  if (!['gospodarstvo', 'pravni-propisi', 'radna-pedagogija', undefined].includes(area)) {
+  if (!['gospodarstvo', 'pravni-propisi', 'radna-pedagogija', 'elektrotehnika', undefined].includes(area)) {
     const error = new Error('Nepoznato područje probnog ispita.');
     error.status = 400;
     throw error;

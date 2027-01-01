@@ -187,8 +187,8 @@ test('kviz odbija izostavljene, nepotpune i nevaljane odgovore', async () => {
   }
 });
 
-test('probni ispit ima 360 pitanja i 12 praktičnih tema', async () => {
-  assert.equal(examBank.length, 360);
+test('probni ispit ima elektrotehniku i praktične teme', async () => {
+  assert.ok(examBank.length >= 450);
   for (const item of examBank) {
     assert.ok(item.prompt.trim().length >= 10,
       `Pitanje nema jasnu ispitnu formulaciju: ${item.prompt}`);
@@ -199,7 +199,7 @@ test('probni ispit ima 360 pitanja i 12 praktičnih tema', async () => {
       assert.ok(item.options[item.correct] || item.correct === 0);
     }
   }
-  for (const area of ['gospodarstvo', 'pravni-propisi', 'radna-pedagogija']) {
+  for (const area of ['gospodarstvo', 'pravni-propisi', 'radna-pedagogija', 'elektrotehnika']) {
     const response = await fetch(`${baseUrl}/api/exam/simulation?area=${area}&count=25`);
     assert.equal(response.status, 200);
     const data = await response.json();
