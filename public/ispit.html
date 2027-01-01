@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#142c28">
+    <meta name="description" content="90 ključnih ispitnih stavki za elektroinstalatera s kratkim odgovorima i slikama po područjima.">
+    <title>Ovo treba znati na ispitu · Elektroinstalater</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/ispit.js"></script>
+  </head>
+  <body class="summary-page">
+    <a class="skip-link" href="#main">Preskoči na sadržaj</a>
+    <header class="summary-topbar">
+      <a class="brand" href="/"><span class="brand-icon" aria-hidden="true">ϟ</span><span>MAJSTORSKI<br><strong>ISPIT</strong></span></a>
+      <a class="button" href="/">← Sve lekcije</a>
+    </header>
+    <main id="main">
+      <header class="summary-header">
+        <div class="eyebrow muted">ELEKTROINSTALATER · BRZO PONAVLJANJE</div>
+        <h1>Ovo treba znati na ispitu</h1>
+        <p>Svaka ispitna stavka ima kratki odgovor i svoju pripadajuću sliku ili shemu.</p>
+        <p id="summary-note" class="summary-note"></p>
+      </header>
+      <div class="summary-toolbar">
+        <p id="summary-count" role="status">Učitavanje ispitnog sažetka…</p>
+        <label for="topic-select">Područje
+          <select id="topic-select" disabled><option value="">Sva područja</option></select>
+        </label>
+      </div>
+      <div id="summary-error" class="notice" role="alert" hidden></div>
+      <div id="summary-topics"></div>
+      <noscript>Za prikaz kratkih odgovora potrebno je omogućiti JavaScript. <a href="/api/source">Otvori izvorni PDF.</a></noscript>
+    </main>
+  </body>
+</html>

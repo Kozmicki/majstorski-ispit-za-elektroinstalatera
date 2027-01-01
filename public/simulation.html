@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Probni majstorski ispit</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/simulation.js"></script>
+  </head>
+  <body class="summary-page">
+    <header class="summary-topbar">
+      <a class="brand" href="/"><span class="brand-icon" aria-hidden="true">ϟ</span><span>MAJSTORSKI<br><strong>ISPIT</strong></span></a>
+      <a class="button" href="/">← Natrag na lekcije</a>
+    </header>
+    <main>
+      <header class="summary-header">
+        <div class="eyebrow">PROBNA SIMULACIJA</div>
+        <h1>Provjeri svoje znanje.</h1>
+        <p id="sim-status">Odaberi područje i broj pitanja.</p>
+      </header>
+      <section class="simulation-toolbar">
+        <label>Područje
+          <select id="area">
+            <option value="kombinirano">Kombinirani ispit</option>
+            <option value="gospodarstvo">Gospodarstvo</option>
+            <option value="pravni-propisi">Pravni propisi</option>
+            <option value="radna-pedagogija">Radna pedagogija</option>
+          </select>
+        </label>
+        <label>Broj pitanja
+          <input id="count" type="number" min="1" max="100" value="20">
+        </label>
+        <button id="start" class="button primary" type="button">Započni</button>
+      </section>
+      <section id="simulation" hidden>
+        <div id="question-progress"></div>
+        <div id="question-card" class="summary-topic"></div>
+        <button id="next" class="button primary" type="button">Sljedeće pitanje →</button>
+      </section>
+      <section id="result" class="summary-topic" hidden></section>
+      <details class="summary-topic">
+        <summary><strong>Praktične teme iz radne pedagogije</strong></summary>
+        <div id="practical-themes"></div>
+      </details>
+    </main>
+  </body>
+</html>

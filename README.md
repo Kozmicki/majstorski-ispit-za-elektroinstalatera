@@ -36,6 +36,20 @@ Nakon kloniranja, `npm ci` instalira točno zaključane verzije ovisnosti.
 
 ## Sadržaj i korištenje
 
+Program sada uključuje 18 lekcija: 15 stručno-teoretskih područja elektroinstalatera
+te tri opća područja — gospodarstvo, pravni propisi i radnu pedagogiju.
+Opći sadržaj koristi službene HOK kataloge kao granice gradiva i jasno navodi
+da pravne podatke mora provjeriti kandidat u aktualnom tekstu zakona. Lokalne
+datoteke kataloga: `files/Pravo_i_gospodarstvo.pdf` i
+`files/Radna_pedagogija.pdf`. API ih daje putem `/api/sources/general` i
+`/api/sources/pedagogy`.
+
+Baza probnog ispita sadrži 360 pitanja (120 po području), uključujući jednostruki,
+višestruki, točno/netočno i situacijski oblik. Kombinirani ispit nasumično bira
+do 100 pitanja, miješa ih i sprema najnovijih 20 rezultata u `localStorage`.
+Praktični odjeljak ima 12 tema poučavanja prema metodi četiri stupnja.
+Probni zaslon dostupan je na `/simulation.html`.
+
 15 izvorno napisanih proširenih lekcija prati svih 15 područja i obrazovne ishode
 PDF-a *Ispitni katalog za majstorski ispit — Elektroinstalater*, Zagreb,
 travanj 2022. Svaka lekcija ima ishode, šest tematskih cjelina s objašnjenjima
@@ -49,6 +63,34 @@ jamstvo sadržaja konkretnog ispita. Ne utječe na ocjenjivanje kviza ili
 prethodno spremljeni napredak. Trajanje čitanja prilagođeno je proširenju.
 Stranice navedene u aplikaciji jesu fizičke
 stranice PDF-a (broj u PDF pregledniku), ne tiskana numeracija.
+
+### Zasebna stranica za ponavljanje
+
+Otvori **http://127.0.0.1:3000/ispit.html** ili odaberi **Ispitni sažetak**
+u navigaciji učionice. Stranica prikazuje samo 90 postojećih ispitnih stavki
+s kratkim autorskim odgovorima, grupiranih u 15 područja. **Svaka pojedina
+stavka ima svoju pripadajuću sliku ili shemu**, a ne zajedničku sliku grupe.
+Nema punog gradiva, kvizova ni promjena
+spremljenog napretka. Izbornik omogućuje prikaz svih ili jednog područja.
+
+Stavke se preuzimaju iz `examChecklist`, kratki odgovori nalaze se u
+`src/modules/lessons/exam.answers.js` u istom redoslijedu, a odgovarajuće fotografije dijele se
+s postojećim lekcijama. Za pojmove, usporedbe, formule i slijed djelovanja
+koriste se izvorne SVG sheme specifične za pojedinu stavku. Njihov sadržaj i
+veze sa stavkama nalaze se u `src/modules/lessons/exam.images.js`; backend
+ih isporučuje bez vanjskog servisa i bez dodatnih ovisnosti. Internetske
+fotografije zadržavaju izvore i licence; izvorne sheme označene su kao
+obrazovne ilustracije, ne kao Wikimedia sadržaj ili izvedbeni nacrti.
+Grafičke prikaze crta `src/modules/lessons/exam.drawings.js`: stvarni primjeri
+električnih simbola, mjerni krugovi, kontakti i zavojnice, pretvarači,
+motor i rashladni ciklus, mreže, antenski i signalni sustavi te grafikoni.
+Tekst služi kao legenda nacrtanih elemenata, ne zamjenjuje ih karticama.
+Prikazi su pojednostavljeni za učenje i ne tvrde potpunu normativnu ili
+izvedbenu sukladnost.
+Pri izmjeni stavki uskladi pripadajuće odgovore i ilustracije;
+backend odbija nepotpun zapis, a testovi provjeravaju svih 90 parova.
+Prikaz slike i atribucije zajednički je objema stranicama kroz `public/ui.js`.
+Sažetak ne zamjenjuje objašnjenja, praktičnu nastavu ni važeće zahtjeve.
 
 ### Slike u primjerima
 
@@ -110,6 +152,8 @@ instalacijama prepusti osposobljenim osobama.
 | --- | --- | --- |
 | GET | `/api/health` | Status poslužitelja |
 | GET | `/api/catalog` | Izvor, podaci o ispitu i ukupno trajanje čitanja |
+| GET | `/api/exam-prep` | Ispitni sažetak: `topics[].items[]` s kratkim odgovorom i vlastitim `image`, bez lekcija i kvizova |
+| GET | `/api/exam-prep/images/:lessonId/:index.svg` | Obrazovna SVG shema pojedine stavke; indeksi počinju od nule |
 | GET | `/api/lessons?q=rasvjeta` | Sažeci i opcionalna pretraga |
 | GET | `/api/lessons/:id` | Prošireni sadržaj, `examChecklist`, slikovni primjer i pitanja bez točnih odgovora |
 | POST | `/api/lessons/:id/quiz` | Ocjenjivanje odgovora |

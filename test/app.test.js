@@ -17,12 +17,12 @@ after(() => new Promise((resolve, reject) => {
   server.closeAllConnections();
 }));
 
-test('katalog pokriva svih 15 područja PDF-a, a pregled ne otkriva odgovore', async () => {
+test('katalog pokriva 15 stručnih i 3 opća područja, a pregled ne otkriva odgovore', async () => {
   const response = await fetch(`${baseUrl}/api/lessons`);
   assert.equal(response.status, 200);
   const data = await response.json();
-  assert.equal(data.lessons.length, 15);
-  assert.equal(new Set(data.lessons.map((lesson) => lesson.id)).size, 15);
+  assert.equal(data.lessons.length, 18);
+  assert.equal(new Set(data.lessons.map((lesson) => lesson.id)).size, 18);
   assert.equal(data.lessons.reduce((sum, lesson) => sum + lesson.examWeight, 0), 100);
   for (const lesson of data.lessons) {
     assert.equal('questions' in lesson, false);
@@ -52,7 +52,7 @@ test('pretraga radi bez obzira na veličinu slova, a neispravni parametri se odb
   assert.equal((await fetch(`${baseUrl}/api/lessons?q=a&q=b`)).status, 400);
 });
 
-test('svih 15 proširenih lekcija izlaže zaseban sadržajan pregled ispitnih ishoda', async () => {
+test('svih 18 proširenih lekcija izlaže zaseban sadržajan pregled ispitnih ishoda', async () => {
   for (const lesson of lessons) {
     const response = await fetch(`${baseUrl}/api/lessons/${lesson.id}`);
     assert.equal(response.status, 200);
@@ -69,6 +69,75 @@ test('svih 15 proširenih lekcija izlaže zaseban sadržajan pregled ispitnih is
   const catalog = await (await fetch(`${baseUrl}/api/catalog`)).json();
   assert.equal(catalog.totalMinutes, lessons.reduce((sum, lesson) => sum + lesson.minutes, 0));
   assert.match(catalog.source.note, /nisu službena pitanja/i);
+});
+
+test('zasebni ispitni sažetak sadrži stručne i opće lekcije, stavke i pripadajuće slike', async () => {
+  const response = await fetch(`${baseUrl}/api/exam-prep`);
+  assert.equal(response.status, 200);
+  const data = await response.json();
+  assert.equal(data.totalItems, 108);
+  assert.equal(data.topics.length, 18);
+  assert.match(data.note, /ne službena pitanja/);
+  for (const topic of data.topics) {
+    const lesson = lessons.find((item) => item.id === topic.id);
+    assert.ok(lesson);
+    assert.deepEqual(topic.items.map((item) => item.requirement), lesson.examChecklist);
+    assert.ok(topic.items.every((item) => typeof item.answer === 'string' &&
+      item.answer.trim().length > 30 && item.answer.trim().split(/\s+/).length <= 80));
+    assert.equal('sections' in topic, false);
+    assert.equal('questions' in topic, false);
+    assert.equal('image' in topic, false);
+    assert.equal(new Set(topic.items.map((item) => item.image.src)).size, topic.items.length);
+    for (const item of topic.items) {
+      assert.ok(item.image.alt && item.image.caption && item.image.author);
+      const imageResponse = await fetch(`${baseUrl}${item.image.src}`);
+      assert.equal(imageResponse.status, 200, `${topic.id}: ${item.requirement}`);
+      assert.match(imageResponse.headers.get('content-type'), /^image\//);
+      if (item.image.src.startsWith('/api/exam-prep/images/')) {
+        const svg = await imageResponse.text();
+        assert.match(svg, /<svg /);
+        assert.match(svg, /<title>.+<\/title>/);
+        assert.match(svg, /<desc>.+<\/desc>/);
+        assert.match(svg, /data-illustration="/);
+        assert.doesNotMatch(svg, /<script/i);
+      }
+    }
+  }
+  const page = await fetch(`${baseUrl}/ispit.html`);
+  assert.equal(page.status, 200);
+  assert.match(await page.text(), /Ovo treba znati na ispitu/);
+  for (const path of ['/ispit.js', '/ui.js']) {
+    assert.equal((await fetch(`${baseUrl}${path}`)).status, 200);
+  }
+});
+
+test('prikaz simbola crta stvarne grafičke simbole, a mjerenje prikazuje instrumente u krugu', async () => {
+  const symbols = await (await fetch(`${baseUrl}/api/exam-prep/images/propisi-i-norme/4.svg`)).text();
+  assert.match(symbols, /data-illustration="symbols"/);
+  for (const label of ['AC izvor', 'DC izvor', 'Otpornik', 'Osigurač', 'Sklopka', 'Svjetiljka', 'Uzemljenje', 'Kondenzator']) {
+    assert.ok(symbols.includes(label));
+  }
+  assert.ok((symbols.match(/<path /g) || []).length >= 8);
+  assert.ok((symbols.match(/<circle /g) || []).length >= 4);
+  const meter = await (await fetch(`${baseUrl}/api/exam-prep/images/elektrotehnicka-mjerenja/0.svg`)).text();
+  assert.match(meter, /data-illustration="meter"/);
+  assert.match(meter, />A<\/text>/);
+  assert.match(meter, />V<\/text>/);
+  assert.match(meter, /Paralelno/);
+  assert.match(meter, /Serijski/);
+});
+
+test('nepoznate ili neispravne pojedinačne ilustracije vraćaju jasnu pogrešku', async () => {
+  for (const path of [
+    '/api/exam-prep/images/nepoznato/0.svg',
+    '/api/exam-prep/images/propisi-i-norme/99.svg',
+    '/api/exam-prep/images/propisi-i-norme/-1.svg',
+    '/api/exam-prep/images/propisi-i-norme/abc.svg',
+  ]) {
+    const response = await fetch(`${baseUrl}${path}`);
+    assert.equal(response.status, 404);
+    assert.ok((await response.json()).error);
+  }
 });
 
 test('svaka lekcija ima dostupnu lokalnu sliku s opisom, izvorom i licencom', async () => {
@@ -117,6 +186,20 @@ test('kviz odbija izostavljene, nepotpune i nevaljane odgovore', async () => {
   }
 });
 
+test('probni ispit ima 360 pitanja i 12 praktičnih tema', async () => {
+  for (const area of ['gospodarstvo', 'pravni-propisi', 'radna-pedagogija']) {
+    const response = await fetch(`${baseUrl}/api/exam/simulation?area=${area}&count=25`);
+    assert.equal(response.status, 200);
+    const data = await response.json();
+    assert.equal(data.questions.length, 25);
+  }
+  const combined = await (await fetch(`${baseUrl}/api/exam/simulation?area=kombinirano&count=100`)).json();
+  assert.equal(combined.questions.length, 100);
+  const practical = await (await fetch(`${baseUrl}/api/practical-themes`)).json();
+  assert.equal(practical.themes.length, 12);
+  assert.ok(practical.themes.every((theme) => theme.steps.length === 4));
+});
+
 test('nepoznate lekcije i putanje vraćaju 404, a neispravan JSON 400', async () => {
   assert.equal((await fetch(`${baseUrl}/api/lessons/nepoznata`)).status, 404);
   assert.equal((await fetch(`${baseUrl}/api/lessons/nepoznata/quiz`, {
@@ -145,7 +228,7 @@ test('frontend, sigurnosna zaglavlja, PDF i podaci o katalogu su dostupni', asyn
   const bytes = new Uint8Array(await pdf.arrayBuffer());
   assert.equal(new TextDecoder().decode(bytes.slice(0, 5)), '%PDF-');
   const catalog = await (await fetch(`${baseUrl}/api/catalog`)).json();
-  assert.equal(catalog.totalLessons, 15);
+  assert.equal(catalog.totalLessons, 18);
   assert.equal(catalog.source.exam.passPercent, 60);
   assert.equal(catalog.source.exam.minutes, 120);
 });

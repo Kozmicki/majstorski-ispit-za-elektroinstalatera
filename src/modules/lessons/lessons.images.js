@@ -135,6 +135,9 @@ const images = {
 };
 
 export const lessonImages = {
+  gospodarstvo: { ...images.cable, alt: 'Ilustracija kabela i materijala elektroinstalaterskog obrta.', caption: 'Materijal i zalihe dio su kalkulacije elektroinstalaterskog obrta.' },
+  'pravni-propisi': { ...images.rcd, alt: 'Ilustracija zaštitnog uređaja i odgovornosti.', caption: 'Pravni i tehnički postupci moraju biti povezani u odgovornoj djelatnosti.' },
+  'radna-pedagogija': { ...images.knx, alt: 'Ilustracija povezanog učenja i praktične opreme.', caption: 'Poučavanje se temelji na jasnom cilju, demonstraciji i osamostaljivanju učenika.' },
   'propisi-i-norme': images.ce,
   'elektrotehnicka-mjerenja': images.multimeter,
   'vodovi-i-pribor': images.cable,
