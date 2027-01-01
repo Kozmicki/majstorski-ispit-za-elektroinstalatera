@@ -257,9 +257,9 @@ const visualTypes = {
   'zastitne-mjere': ['body', 'protection', 'protection', 'conductors', 'relay', 'emergency'],
   'sklopni-aparati': ['currentTime', 'breaker', 'relay', 'rcdTypes', 'contacts', 'relay'],
   'mreze-i-postrojenja': ['transmission', 'losses', 'ring', 'transmission', 'cableAccessories', 'transmission'],
-  gospodarstvo: ['procedure', 'ring', 'compensation', 'procedure', 'cableAccessories', 'procedure'],
-  'pravni-propisi': ['ring', 'procedure', 'relay', 'procedure', 'ring', 'procedure'],
-  'radna-pedagogija': ['procedure', 'relay', 'procedure', 'procedure', 'contacts', 'procedure'],
+  gospodarstvo: ['procedure', 'ring', 'compensation', 'procedure', 'cableAccessories', 'procedure', 'procedure', 'procedure', 'ring', 'autonomy'],
+  'pravni-propisi': ['ring', 'procedure', 'relay', 'procedure', 'ring', 'procedure', 'procedure', 'relay', 'procedure', 'contacts'],
+  'radna-pedagogija': ['procedure', 'relay', 'procedure', 'procedure', 'contacts', 'procedure', 'procedure', 'contacts', 'relay', 'procedure'],
 };
 
 export function drawExamIllustration(lessonId, index) {

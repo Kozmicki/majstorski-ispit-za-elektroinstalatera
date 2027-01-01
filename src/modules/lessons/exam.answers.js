@@ -126,6 +126,10 @@ export const examAnswers = {
     'Prihod nastaje prodajom rada ili robe, rashod priznatim troškom, dobit pozitivnom razlikom, a gubitak negativnom razlikom. Novčani tijek razlikuje naplatu i plaćanje od računovodstvenog priznavanja.',
     'Fiksni troškovi postoje neovisno o poslu, primjerice najam i amortizacija, dok materijal i direktni satovi rastu s obimom. Satnicu i ponudu izračunava se iz ukupnih troškova i realno prodajnih sati, uz maržu i porezne obveze.',
     'Zalihe se evidentiraju i povezuju s nabavom i radnim nalogom. Poslovni plan, marketing, financiranje, fiskalizacija i dokumentacija trebaju biti praktično povezani s ugovorom i računovodstvom.',
+    'Ponuda odvojeno prikazuje materijal i rad te jasno određuje dodatne radnje i rok. Marža pokriva trošak i ciljani rezultat, ali nije porez niti ugovorena PDV stopa.',
+    'Kriteriji ponude i klijentske usluge uključuju rok, dostupnost, potvrdu termina i transparentno obavještavanje o promjenama.',
+    'Konkurenciju analiziramo prema cijeni, brzini, specijalizaciji i garanciji. Pozicioniranje mora biti stvarno dokazano kvalitetom i komunikacijom.',
+    'Novčani tijek prati primitke i plaćanja. Akontacija, rok naplate i plan kapitala smanjuju rizik likvidnosti; porezne i fiskalne obveze provjeravaju se u trenutačnom sustavu.',
   ],
   'pravni-propisi': [
     'Zakon o obrtu uređuje obrtničku djelatnost, uvjete obavljanja, registar i nadzor. Elektroinstalater obavlja vezani obrt uz odgovarajuće stručne uvjete i važeće propise.',
@@ -134,6 +138,10 @@ export const examAnswers = {
     'Zakon o zaštiti potrošača uređuje prava kupca, jamstvo i ugovorne odnose. Ugovor s klijentom treba sadržavati predmet, opseg, cijenu, rok i odgovornost za nedostaci rada.',
     'Hrvatska obrtnička komora sudjeluje u ispitnom sustavu, edukaciji i zastupanju obrtnika. Dodatni građevinski, tehnički i fiskalni uvjeti mogu ovisiti o vrsti radova i aktu.',
     'Obrt nema pravnu osobnost obrtnika kao društvo, j.d.o.o. ima jednog osnivača i ograničenje odgovornosti, a d.o.o. organizacijski je pravni subjekt. Osobni podatci moraju se obrađivati zakonito i s odgovarajućom zaštitom.',
+    'Otvaranje obuhvaća registraciju, šifre, stručne uvjete i posebnim dozvolama za projekt ili rad. Obrt nije zamjena za građevinsku ili tehničku odgovornost.',
+    'Zakonska odgovornost obrtnika obuhvaća stručnost, ugovorno izvršenje i štetu koju rad uzrokuje. Osiguranje odgovornosti ne zamjenjuje obvezu kvalitete.',
+    'Radno vrijeme i otkaz imaju zakonske uvjete, rokove i zaštite. Konkretan broj dana i iznimke mora se provjeriti u aktualnom Zakonu o radu.',
+    'Reklamacija se utvrđuje prema nedostatku rada i jamstvenom razdoblju. Neispravna uporaba i neovlaštena intervencija mogu izuzeti određenu odgovornost, ali to se mora obrazložiti.',
   ],
   'radna-pedagogija': [
     'Strukovno obrazovanje i naukovanje povezuju radnu praksu i poučavanje. Mentor vodi učenika kroz zadatak, štiti ga i dokumentira napredak, a majstor zadržava stručnu i profesionalnu odgovornost.',
@@ -142,5 +150,9 @@ export const examAnswers = {
     'Metoda četiri stupnja: priprema; pokazivanje i objašnjavanje; ponavljanje uz učenikovo izvođenje; vježbanje i osamostaljivanje. Svaki stupanj mora imati didaktički cilj i provjeru.',
     'Napredak se prati kriterijima sigurnosti, redoslijeda radnje, kvalitete i vremena. Pedagoška dokumentacija bilježi zadatak, postignuće i plan daljnjeg rada.',
     'Pred komisijom kandidat najavljuje cilj i zaštitu, pokazuje i objašnjava rad, postavlja pitanja i dopušta učeniku izvođenje. Ocjenjuje se sigurno, jasno i prema unaprijed zadanim kriterijima.',
+    'Didaktički plan sadrži cilj, predznanje, vrijeme, aktivnosti, nastavna sredstva i provjeru. U praksi se uvodi motivacija, demonstrira rad, organizira vježba i provjerava znanje.',
+    'Diferencijacija mora uvažiti predznanje i tempo bez smanjenja sigurnosti. Mentor istodobno koristi pokazivanje, govoreni redoslijed i kontrolni list.',
+    'Sigurnost i kompetencija učenika provjeravaju se prije rada. Mentor mora spriječiti nesigurno ponašanje i zadržati nadzor; učenik ne koristi opremu izvan osposobljenosti.',
+    'Dnevnik bilježi cilj, zadatak, postignuće, pogrešku i sljedeću vježbu. Ocjena je kriterijska i pokazuje što treba dalje ponoviti.',
   ],
 };

@@ -75,7 +75,7 @@ test('zasebni ispitni sažetak sadrži stručne i opće lekcije, stavke i pripad
   const response = await fetch(`${baseUrl}/api/exam-prep`);
   assert.equal(response.status, 200);
   const data = await response.json();
-  assert.equal(data.totalItems, 108);
+  assert.equal(data.totalItems, 120);
   assert.equal(data.topics.length, 18);
   assert.match(data.note, /ne službena pitanja/);
   for (const topic of data.topics) {

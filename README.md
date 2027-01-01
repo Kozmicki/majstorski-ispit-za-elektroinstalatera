@@ -50,8 +50,10 @@ do 100 pitanja, miješa ih i sprema najnovijih 20 rezultata u `localStorage`.
 Praktični odjeljak ima 12 tema poučavanja prema metodi četiri stupnja.
 Probni zaslon dostupan je na `/simulation.html`.
 
-15 izvorno napisanih proširenih lekcija prati svih 15 područja i obrazovne ishode
-PDF-a *Ispitni katalog za majstorski ispit — Elektroinstalater*, Zagreb,
+18 izvorno napisanih proširenih lekcija pokrivaju 15 stručno-teoretskih
+područja elektroinstalatera i tri opća područja *gospodarstvo, pravo i pedagogija*.
+Stručni dio prati područja i obrazovne ishode PDF-a
+*Ispitni katalog za majstorski ispit — Elektroinstalater*, Zagreb,
 travanj 2022. Svaka lekcija ima ishode, šest tematskih cjelina s objašnjenjima
 i proračunima gdje su primjereni, slikovni primjer, sažetak, odjeljak
 **„Ovo treba znati na ispitu”** i dva pitanja s povratnom informacijom.
@@ -67,8 +69,8 @@ stranice PDF-a (broj u PDF pregledniku), ne tiskana numeracija.
 ### Zasebna stranica za ponavljanje
 
 Otvori **http://127.0.0.1:3000/ispit.html** ili odaberi **Ispitni sažetak**
-u navigaciji učionice. Stranica prikazuje samo 90 postojećih ispitnih stavki
-s kratkim autorskim odgovorima, grupiranih u 15 područja. **Svaka pojedina
+u navigaciji učionice. Stranica prikazuje 120 ispitnih stavki
+s kratkim autorskim odgovorima, grupiranih u 18 područja. **Svaka pojedina
 stavka ima svoju pripadajuću sliku ili shemu**, a ne zajedničku sliku grupe.
 Nema punog gradiva, kvizova ni promjena
 spremljenog napretka. Izbornik omogućuje prikaz svih ili jednog područja.
@@ -88,7 +90,7 @@ Tekst služi kao legenda nacrtanih elemenata, ne zamjenjuje ih karticama.
 Prikazi su pojednostavljeni za učenje i ne tvrde potpunu normativnu ili
 izvedbenu sukladnost.
 Pri izmjeni stavki uskladi pripadajuće odgovore i ilustracije;
-backend odbija nepotpun zapis, a testovi provjeravaju svih 90 parova.
+backend odbija nepotpun zapis, a testovi provjeravaju svih 120 parova.
 Prikaz slike i atribucije zajednički je objema stranicama kroz `public/ui.js`.
 Sažetak ne zamjenjuje objašnjenja, praktičnu nastavu ni važeće zahtjeve.
 

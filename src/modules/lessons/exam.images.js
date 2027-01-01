@@ -127,11 +127,15 @@ const illustrations = {
   ],
   gospodarstvo: [
     diagram('Poduzetničke osobine i odgovornosti', 'compare', [['PLANIRANJE', 'Cilj i resursi'], ['POUZDANOST', 'Rokovi i kvaliteta'], ['ODGOVORNOST', 'Troškovi i zaposlenici']]),
-    diagram('Uvjeti vezanog obrta', 'flow', [['STRUČNA OSPOSOBLJENOST', 'Majstor i poslovođa'], ['OBRTNIČKA PUSTA', 'Registar i sredstva'], ['SIGURNOST', 'Procjena i oprema']]),
+    diagram('Uvjeti vezanog obrta', 'flow', [['STRUČNA OSPOSOBLJENOST', 'Majstor i poslovođa'], ['PISANA DOKUMENTACIJA', 'Registar i sredstva'], ['SIGURNOST', 'Procjena i oprema']]),
     diagram('Načini oporezivanja obrta', 'compare', [['PAUŠALNI', 'Zakonski paušal i uvjeti'], ['POREZ NA DOHODAK', 'Prihodi − priznati rashodi'], ['POREZ NA DOBIT', 'Režim društva i važeći propisi']]),
     diagram('Računovodstveni rezultat', 'flow', [['PRIHODI', 'Isporučen rad i roba'], ['RASHODI', 'Priznati troškovi'], ['DOBIT / GUBITAK', 'Prihodi − rashodi']]),
     diagram('Kalkulacija cijene', 'flow', [['MATERIJAL', 'Nabavna vrijednost'], ['RAD I VOŽNJA', 'Prodajni sati i režija'], ['MARŽA I OBVEZE', 'Konačna ponuda i fiskalni iznos']]),
     diagram('Poslovni ciklus obrta', 'flow', [['POSLOVNI PLAN', 'Tržište i financije'], ['NABAVA I ZALIHE', 'Materijal i račun'], ['RAČUN', 'Dokumentacija i naplata'], ['POREZI I IZVJEŠTAJI', 'Zakonske obveze']]),
+    diagram('Ponuda i marža', 'compare', [['MATERIJAL', 'Nabavna cijena i zaliha'], ['RAD', 'Prodajni sati i režija'], ['MARŽA', 'Ciljani rezultat i rizik']]),
+    diagram('Odnosi s kupcem', 'flow', [['POUZDANA INFORMACIJA', 'Opseg i rok'], ['POTVRDA POSLA', 'Pisani dogovor'], ['IZVEDBA', 'Kvaliteta i dokumentacija'], ['UPLATA', 'Račun i naplata']]),
+    diagram('Konkurencija i pozicioniranje', 'compare', [['CIJENA', 'Transparentna ponuda'], ['BRZINA', 'Realni rok i dostupnost'], ['SPECIJALIZACIJA', 'Znanost, kvaliteti i garancija']]),
+    diagram('Novčani tijek i likvidnost', 'flow', [['PRIMITCI', 'Uplate kupaca'], ['PLAĆANJA', 'Materijal i obveze'], ['SALDO', 'Kapital i rokovi'], ['PLAN', 'Akontacija i naplata']]),
   ],
   'pravni-propisi': [
     diagram('Zakon o obrtu i vezani obrti', 'compare', [['OBRT', 'Samostalna djelatnost'], ['STRUČNI UVJET', 'Majstor i poslovođa'], ['NADZOR', 'Obrtni registar i komora']]),
@@ -140,6 +144,10 @@ const illustrations = {
     diagram('Ugovor s potrošačem', 'flow', [['PREDMET', 'Opseg i materijal'], ['CIJENA I ROK', 'Jasan ugovor'], ['REKLAMACIJA', 'Dokaz nedostatka'], ['JAMSTVO', 'Zakonski i ugovorni uvjeti']]),
     diagram('Uloga HOK-a i nadležnih tijela', 'compare', [['HOK', 'Ispiti i zastupanje obrtnika'], ['INSPEKTORI I TLA', 'Nadzor i provedba propisa'], ['OBRTNI REGISTAR', 'Uvjeti i evidencija']]),
     diagram('Obrt i trgovačka društva', 'compare', [['OBRT', 'Samostalna osoba'], ['J.D.O.O.', 'Jedan osnivač i pravna osobnost'], ['D.O.O.', 'Društvo i organizacija']]),
+    diagram('Otvaranje obrta', 'flow', [['ŠIFRA DJELATNOSTI', 'Identifikacija usluge'], ['STRUČNI UVJET', 'Majstor i poslovođa'], ['PROSTOR I DOZVOLE', 'Prikladnost i dozvole'], ['REGISTAR', 'Prijava i evidencija']]),
+    diagram('Zakonska odgovornost', 'compare', [['UGOVOR', 'Predmet i kvaliteta'], ['ZAKON', 'Obveze i odgovornost'], ['ŠTETA', 'Dokaz uzroka i štete'], ['OSIGURANJE', 'Financijska zaštita']]),
+    diagram('Radno vrijeme i otkaz', 'flow', [['RADNI ODNOS', 'Ugovor i važeći zakon'], ['RADNO VRIJEME', 'Plan i prekovremeni rad'], ['ODMOR', 'Zakonsko pravo'], ['OTKAZ', 'Osnova, rok i postupak']]),
+    diagram('Reklamacija i jamstvo', 'compare', [['PRIJAVA', 'Opis nedostatka'], ['UTVRĐIVANJE', 'Uzrok i opseg'], ['ODGOVORNOST', 'Nedostatak rada ili okoline'], ['POPRAVAK', 'Rok i dokumentacija']]),
   ],
   'radna-pedagogija': [
     diagram('Strukovno obrazovanje i naukovanje', 'flow', [['UČENIK', 'Uči znanje i vještinu'], ['MENTOR', 'Pokazuje i prati'], ['MAJSTOR', 'Stručna i profesionalna odgovornost']]),
@@ -148,6 +156,10 @@ const illustrations = {
     diagram('Metoda četiri stupnja', 'flow', [['1. PRIPREMA', 'Cilj i predznanje'], ['2. POKAZIVANJE', 'Koraci i objašnjenje'], ['3. PONAVLJANJE', 'Učenik izvodi uz pomoć'], ['4. OSAMOSTALJIVANJE', 'Samostalan rad i provjera']]),
     diagram('Praćenje napretka', 'compare', [['SIGURNOST', 'Upravljanje opasnošću'], ['KVALITETA', 'Rezultat i ispravnost'], ['POSTUPAK', 'Redoslijed i vrijeme']]),
     diagram('Praktična provjera pred komisijom', 'flow', [['NAJAVA', 'Cilj i zaštita'], ['DEMONSTRACIJA', 'Pokaz i objašnjenje'], ['IZVOĐENJE', 'Učenik ponavlja'], ['PROVJERA', 'Znanje i kriteriji']]),
+    diagram('Didaktička struktura sata', 'flow', [['UVOD', 'Predznanje i motivacija'], ['OBJAŠNJENJE', 'Pojmovi i postupak'], ['VJEŽBA', 'Izvođenje i korekcija'], ['PROVJERA', 'Rezultat i zaključak']]),
+    diagram('Diferencirano poučavanje', 'compare', [['PREDZNANJE', 'Različiti polazni uvjeti'], ['NAČIN POJAŠNJENJA', 'Prikaz, govor i pisani redoslijed'], ['TEMPO', 'Koraci prema učeniku']]),
+    diagram('Sigurnost učenika', 'flow', [['PROCJENA', 'Posao i oprema'], ['OSPOSOBLJAVANJE', 'Ovlast i nadzor'], ['PREKID', 'Nesigurna radnja'], ['KOREKCIJA', 'Siguran nastavak']]),
+    diagram('Pedagoška dokumentacija', 'compare', [['ZADATAK', 'Cilj i datum'], ['NAPREDAK', 'Postignuća i pogreške'], ['OCJENA', 'Unaprijed zadani kriteriji'], ['PLAN', 'Sljedeća vježba']]),
   ],
 };
 
